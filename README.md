@@ -5,8 +5,9 @@ Personal and curated third-party [Agent Skills](https://agentskills.io/) package
 ## Outputs
 
 - `skills.<name>`: local skills from `./skills/<name>` (`commit`, `explain-code`, `github`, `tmux`)
-- `skills.pstack.<name>`: curated skills from `cursor/plugins` (`pstack/skills/*`)
-- `skills.mattpocock.<name>`: curated skills from `mattpocock/skills` (`skills/{engineering,in-progress}/*`)
+- `skills.pstack.<name>`: the [pstack](https://github.com/cursor/plugins/tree/main/pstack) skills from `cursor/plugins` that work standalone (outside Cursor and without the rest of pstack), listed in `pstackStandalone` in `flake.nix`. All have `disable-model-invocation: true`; evaluation fails if upstream drops it.
+- `skills.mattpocock.<name>`: curated skills from `mattpocock/skills` (`skills/{engineering,in-progress}/*`). These are upstream as-is, and some can still be invoked by the model. Use them through `lib.hideSkills pkgs s.mattpocock`, which adds `disable-model-invocation: true` to all of them.
+- `skills.tstack.<name>`: skills from [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) (`skills/*`). Some call others (e.g. `full-send` uses `sol-loop`, `file-pr`, `babysit-pr`); see the upstream README.
 - `lib.hideSkill pkgs name src`: returns a copy of a skill with `disable-model-invocation: true` added to `SKILL.md`
 - `lib.hideSkills pkgs attrs`: applies `hideSkill` to an attrset of skills
 
